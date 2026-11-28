@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>دليل الباحثين والإعلاميين لأدوات الذكاء الاصطناعي</title>
+    <meta name="description" content="دليل عربي مختار بعناية لأدوات الذكاء الاصطناعي التي تخدم الباحث الأكاديمي والصحفي: بحث ومراجعة أدبيات، كتابة وتحرير، تفريغ مقابلات، تحقق من الأخبار، فيديو وصوت وتصميم — مع روابط رسمية وفلاتر بحث." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef2f5;
+        --bg-soft: #e4ebef;
+        --surface: #ffffff;
+        --surface-2: #f6f9fa;
+        --ink: #12283b;
+        --ink-2: #3d556b;
+        --muted: #6b8296;
+        --line: #d5dfe6;
+        --navy: #0e2a44;
+        --teal: #0b7285;
+        --teal-dark: #095a6a;
+        --teal-soft: #e0f2f4;
+        --amber: #e8a33d;
+        --amber-soft: #fdf1dc;
+        --green: #2b8a3e;
+        --green-soft: #e3f4e7;
+        --rose: #c2402a;
+        --rose-soft: #fbe9e4;
+        --shadow: 0 10px 30px rgba(14, 42, 68, 0.08);
+        --shadow-lg: 0 24px 60px rgba(14, 42, 68, 0.22);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1620;
+          --bg-soft: #0f1e2c;
+          --surface: #132636;
+          --surface-2: #0f2233;
+          --ink: #eaf2f7;
+          --ink-2: #b9cdd9;
+          --muted: #87a0b1;
+          --line: #24404f;
+          --navy: #dcebf5;
+          --teal: #2fb3c9;
+          --teal-dark: #5cc6d8;
+          --teal-soft: #12333d;
+          --amber-soft: #3a2c12;
+          --green-soft: #14301c;
+          --rose-soft: #3a1d15;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--teal); }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 18px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 11px; flex: none;
+        background: var(--navy); color: #f5b942;
+        display: grid; place-items: center;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.05rem;
+      }
+      @media (prefers-color-scheme: dark) { .brand-mark { background: #1d4258; } }
+      .brand b { display: block; font-size: 1.02rem; line-height: 1.3; color: var(--navy); }
+      .brand small { display: block; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+      .nav { display: flex; gap: 4px; margin-inline-start: auto; flex-wrap: wrap; }
+      .nav a {
+        color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+        padding: 8px 12px; border-radius: 9px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .nav a:hover { background: var(--surface-2); color: var(--navy); }
+
+      /* ---------- Hero ---------- */
+      .hero { text-align: center; padding: 52px 0 8px; }
+      .hero-badge {
+        display: inline-block; background: var(--surface); border: 1px solid var(--line);
+        color: var(--teal-dark); font-weight: 600; font-size: 0.85rem;
+        padding: 6px 16px; border-radius: 999px; box-shadow: var(--shadow);
+      }
+      .hero h1 {
+        font-size: clamp(1.9rem, 5.4vw, 3.3rem); line-height: 1.35; margin: 20px auto 6px;
+        color: var(--navy); font-weight: 700; max-width: 20em;
+      }
+      .hero h1 .u { box-shadow: inset 0 -0.32em 0 var(--amber); }
+      .hero p { color: var(--ink-2); font-size: clamp(1rem, 2.4vw, 1.18rem); max-width: 44em; margin: 14px auto 0; }
+
+      /* ---------- Search panel ---------- */
+      .search-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 18px; margin: 30px auto 0; max-width: 880px;
+      }
+      .search-row { display: grid; grid-template-columns: 1fr 220px; gap: 12px; }
+      .field { position: relative; }
+      .field svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); width: 19px; height: 19px; color: var(--muted); pointer-events: none; }
+      .field input, .field select {
+        width: 100%; font: inherit; font-size: 0.98rem; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 10px 42px 10px 14px; padding-inline-start: 42px; min-height: 48px;
+      }
+      .field select { padding-inline-start: 14px; cursor: pointer; }
+      .field input:focus, .field select:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+      .price-row { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+      .price-btn {
+        font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+        background: var(--surface); color: var(--ink-2); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: 6px 18px; min-height: 40px;
+      }
+      .price-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+      .price-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) { .price-btn.active { background: var(--teal); border-color: var(--teal); color: #06222a; } }
+      .stats-line { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 16px 0 0; }
+      .stats-line b { color: var(--navy); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 46px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+      .sec-head h2 { font-size: 1.55rem; color: var(--navy); margin: 0; }
+      .sec-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+      /* ---------- Tool cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 16px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 18px 16px; text-align: center; position: relative;
+        box-shadow: 0 2px 10px rgba(14, 42, 68, 0.04);
+        display: flex; flex-direction: column; cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+      .feat-tag { position: absolute; top: 12px; inset-inline-start: 14px; color: var(--amber); font-size: 0.78rem; font-weight: 700; }
+      .tile {
+        width: 58px; height: 58px; border-radius: 15px; margin: 4px auto 12px;
+        display: grid; place-items: center; color: #fff;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.35rem;
+      }
+      .card h3 { margin: 0; font-size: 1.12rem; color: var(--ink); direction: ltr; unicode-bidi: isolate; }
+      .card .cat { color: var(--teal); font-weight: 600; font-size: 0.86rem; margin: 2px 0 8px; }
+      .card .desc { color: var(--ink-2); font-size: 0.92rem; margin: 0 0 16px; flex: 1; }
+      .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+      .visit {
+        background: #1f6fb4; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+        padding: 8px 18px; border-radius: 10px; min-height: 40px; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .visit:hover { background: #185a94; }
+      .price { font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+      .price.free { background: var(--green-soft); color: var(--green); }
+      .price.freemium { background: var(--amber-soft); color: #9a6a14; }
+      @media (prefers-color-scheme: dark) { .price.freemium { color: var(--amber); } }
+      .price.paid { background: var(--rose-soft); color: var(--rose); }
+      .aud { display: flex; gap: 6px; justify-content: center; margin: 0 0 10px; }
+      .aud span { font-size: 0.74rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); padding: 2px 10px; border-radius: 999px; }
+
+      /* ---------- Category cards ---------- */
+      .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 16px; }
+      .cat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-align: start; }
+      .cat-card header { padding: 16px 18px 12px; border-bottom: 3px solid var(--amber); display: flex; gap: 12px; align-items: center; }
+      .cat-ico { width: 40px; height: 40px; border-radius: 11px; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; flex: none; }
+      .cat-ico svg { width: 21px; height: 21px; }
+      .cat-card header h3 { margin: 0; font-size: 1.02rem; color: var(--navy); }
+      .cat-card header small { color: var(--muted); font-size: 0.8rem; }
+      .cat-list { list-style: none; margin: 0; padding: 8px 10px; }
+      .cat-list li { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 8px; }
+      .cat-list li:hover { background: var(--surface-2); }
+      .cat-list .n { color: var(--muted); font-size: 0.82rem; width: 1.2em; text-align: center; font-family: "IBM Plex Mono", monospace; }
+      .mini-tile { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; color: #fff; font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600; flex: none; }
+      .cat-list a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.93rem; direction: ltr; unicode-bidi: isolate; }
+      .cat-list a:hover { color: var(--teal); }
+      .cat-list .go { margin-inline-start: auto; color: var(--muted); font-size: 0.85rem; }
+      .cat-card footer { padding: 10px 18px 14px; background: var(--surface-2); }
+      .cat-card footer button {
+        font: inherit; background: none; border: none; color: var(--teal-dark); font-weight: 700; cursor: pointer;
+        font-size: 0.9rem; padding: 4px 0; min-height: 36px;
+      }
+      .cat-card footer button:hover { text-decoration: underline; }
+
+      /* ---------- Task picks ---------- */
+      .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+      .task {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; text-align: start;
+      }
+      .task h3 { margin: 0 0 6px; font-size: 1rem; color: var(--navy); }
+      .task p { margin: 0 0 10px; color: var(--ink-2); font-size: 0.9rem; }
+      .task a { font-weight: 700; font-size: 0.92rem; text-decoration: none; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+      .task a:hover { text-decoration: underline; }
+
+      /* ---------- Ethics ---------- */
+      .ethics {
+        background: var(--navy); color: #dcebf5; border-radius: 20px; padding: 30px 28px;
+      }
+      @media (prefers-color-scheme: dark) { .ethics { background: #10293f; } }
+      .ethics h2 { color: #fff; margin: 0 0 8px; font-size: 1.4rem; }
+      .ethics > p { color: #a9c3d4; margin: 0 0 20px; max-width: 52em; }
+      .ethics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+      .ethics-item { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 16px 18px; }
+      .ethics-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: #f5b942; }
+      .ethics-item p { margin: 0; font-size: 0.9rem; color: #c8dae6; }
+
+      /* ---------- FAQ ---------- */
+      .faq { max-width: 820px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; margin-bottom: 10px; overflow: hidden; }
+      .faq summary { cursor: pointer; font-weight: 700; color: var(--navy); padding: 14px 18px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 1.3rem; color: var(--teal); font-weight: 400; }
+      .faq details[open ] summary::after { content: "−"; }
+      .faq details p { margin: 0; padding: 0 18px 16px; color: var(--ink-2); font-size: 0.95rem; }
+
+      .empty { text-align: center; padding: 44px 20px; color: var(--muted); background: var(--surface); border: 1.5px dashed var(--line); border-radius: var(--radius); }
+      .empty b { color: var(--navy); display: block; font-size: 1.05rem; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+
+      footer.site { margin-top: 56px; border-top: 1px solid var(--line); background: var(--surface); }
+      footer.site .wrap { padding-top: 26px; padding-bottom: 30px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+      footer.site b { color: var(--navy); }
+
+      /* ---------- Modal ---------- */
+      .modal-back {
+        position: fixed; inset: 0; background: rgba(8, 24, 38, 0.55); z-index: 60;
+        display: none; align-items: flex-end; justify-content: center; padding: 0;
+      }
+      .modal-back.open { display: flex; }
+      .modal {
+        background: var(--surface); width: 100%; max-width: 560px; max-height: 88vh; overflow: auto;
+        border-radius: 22px 22px 0 0; padding: 26px 24px 30px; box-shadow: var(--shadow-lg);
+      }
+      @media (min-width: 640px) { .modal-back { align-items: center; padding: 20px; } .modal { border-radius: 22px; } }
+      .modal .tile { margin-inline-start: 0; }
+      .modal-top { display: flex; gap: 16px; align-items: flex-start; }
+      .modal h3 { margin: 0; font-size: 1.35rem; direction: ltr; unicode-bidi: isolate; text-align: start; }
+      .modal .cat { color: var(--teal); font-weight: 600; font-size: 0.9rem; margin: 2px 0; }
+      .modal-close {
+        margin-inline-start: auto; flex: none; width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+        font-size: 1.15rem; cursor: pointer; line-height: 1;
+      }
+      .modal h4 { margin: 18px 0 6px; color: var(--navy); font-size: 0.98rem; }
+      .modal p, .modal li { color: var(--ink-2); font-size: 0.95rem; }
+      .modal p { margin: 0; }
+      .modal ul { margin: 0; padding-inline-start: 20px; }
+      .modal .visit { margin-top: 22px; }
+      .modal .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+
+      @media (max-width: 640px) {
+        .search-row { grid-template-columns: 1fr; }
+        .hero { padding-top: 36px; }
+        .nav { margin-inline-start: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .card { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top">
+          <span class="brand-mark">AI</span>
+          <span>
+            <b>دليل الباحثين والإعلاميين</b>
+            <small>AI TOOLS FOR RESEARCH &amp; MEDIA</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="أقسام الدليل">
+          <a href="#featured">المميزة</a>
+          <a href="#categories">التصنيفات</a>
+          <a href="#all">القائمة الكاملة</a>
+          <a href="#tasks">حسب المهمة</a>
+          <a href="#ethics">أخلاقيات الاستخدام</a>
+          <a href="#faq">أسئلة شائعة</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="wrap" id="top">
+      <!-- Hero + search -->
+      <div class="hero">
+        <span class="hero-badge" id="heroBadge">دليل عربي متخصص · أدوات مختارة للبحث العلمي والعمل الصحفي</span>
+        <h1>دليل الباحثين والإعلاميين<br />لأدوات <span class="u">الذكاء الاصطناعي</span></h1>
+        <p>أدوات عالمية مشهورة، مرتّبة حسب مهامك الحقيقية: من مراجعة الأدبيات وبناء المراجع، إلى تفريغ المقابلات والتحقق من الأخبار وإنتاج الفيديو والصوت. ابحث، صفِّ حسب التصنيف والسعر، وافتح أي أداة من رابطها الرسمي.</p>
+      </div>
+
+      <div class="search-panel" role="search">
+        <div class="search-row">
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="search" id="q" placeholder="ابحث عن أداة… جرّب: تفريغ، مراجع، تحقق، فيديو" aria-label="ابحث عن أداة" />
+          </div>
+          <div class="field">
+            <select id="catSelect" aria-label="كل التصنيفات"></select>
+          </div>
+        </div>
+        <div class="price-row" role="group" aria-label="تصفية حسب السعر">
+          <button class="price-btn active" data-price="all">الكل</button>
+          <button class="price-btn" data-price="free">مجاني</button>
+          <button class="price-btn" data-price="freemium">مجاني جزئيًا</button>
+          <button class="price-btn" data-price="paid">مدفوع</button>
+        </div>
+      </div>
+      <p class="stats-line" id="statsLine"></p>
+
+      <!-- Featured -->
+      <section id="featured">
+        <div class="sec-head">
+          <h2>أدوات مميزة</h2>
+          <p>مختارات المحرر من أكثر الأدوات فائدة للباحث والصحفي</p>
+        </div>
+        <div class="grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- Categories -->
+      <section id="categories">
+        <div class="sec-head">
+          <h2>التصنيفات</h2>
+          <p>أفضل الأدوات في كل تصنيف — اضغط أي تصنيف لعرض أدواته كاملة</p>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- All tools -->
+      <section id="all">
+        <div class="sec-head">
+          <h2 id="allTitle">القائمة الكاملة</h2>
+          <p id="resultCount"></p>
+        </div>
+        <div class="grid" id="allGrid"></div>
+        <div class="empty hidden" id="emptyState">
+          <b>لا توجد أدوات مطابقة</b>
+          جرّب كلمة بحث مختلفة أو أعد ضبط التصنيف والسعر.
+        </div>
+      </section>
+
+      <!-- By task -->
+      <section id="tasks">
+        <div class="sec-head">
+          <h2>ابدأ من مهمتك</h2>
+          <p>اختصارات مباشرة لأكثر المهام تكرارًا في البحث والنشر</p>
+        </div>
+        <div class="task-grid" id="taskGrid"></div>
+      </section>
+
+      <!-- Ethics -->
+      <section id="ethics">
+        <div class="ethics">
+          <h2>أخلاقيات الاستخدام في البحث والنشر</h2>
+          <p>الأداة تسرّع العمل، لكنها لا تحل محل الحكم المهني والأكاديمي. أربع قواعد تحمي مصداقيتك كباحث أو صحفي عند استخدام أي أداة في هذا الدليل:</p>
+          <div class="ethics-grid">
+            <div class="ethics-item">
+              <h3>تحقق من كل مرجع</h3>
+              <p>نماذج اللغة قد تختلق مراجع واقتباسات غير موجودة. لا تدرج أي مصدر في بحثك أو مادتك قبل فتحه والتأكد منه بنفسك.</p>
+            </div>
+            <div class="ethics-item">
+              <h3>أفصح عن الاستخدام</h3>
+              <p>كثير من الجامعات والدوريات والمؤسسات الصحفية تشترط الإفصاح عن استخدام الذكاء الاصطناعي في الكتابة أو التحليل. التزم بسياسة جهتك.</p>
+            </div>
+            <div class="ethics-item">
+              <h3>احمِ بيانات مصادرك</h3>
+              <p>لا ترفع مقابلات حساسة أو وثائق غير منشورة إلى أدوات سحابية قبل مراجعة سياسة الخصوصية، واحذف الأسماء والبيانات الشخصية عند الحاجة.</p>
+            </div>
+            <div class="ethics-item">
+              <h3>المسؤولية عليك</h3>
+              <p>أي خطأ واقعي أو تحيز في مخرجات الأداة يصبح خطأك عند النشر. راجع الأرقام والترجمات والتلخيصات مقابل الأصل دائمًا.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="sec-head">
+          <h2>أسئلة شائعة</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>أنا باحث ماجستير، من أين أبدأ؟</summary>
+            <p>ابدأ بثلاث أدوات: Perplexity أو Elicit للعثور على الدراسات السابقة، وNotebookLM لتلخيص ملفاتك ومصادرك والاستشهاد منها، وZotero لتنظيم المراجع وتوليد قائمة المصادر تلقائيًا بصيغ مثل APA. هذه الثلاثة تغطي دورة البحث من الجمع إلى التوثيق.</p>
+          </details>
+          <details>
+            <summary>ما أفضل أداة لتفريغ المقابلات الصحفية بالعربية؟</summary>
+            <p>جرّب Notta وOtter.ai وDescript، وقارن دقة التفريغ على تسجيل قصير من مقابلاتك قبل الاشتراك في أي خطة مدفوعة، لأن دعم العربية يختلف من أداة لأخرى ومن لهجة لأخرى. راجع النص المفرّغ مقابل التسجيل دائمًا قبل الاقتباس.</p>
+          </details>
+          <details>
+            <summary>هل الأدوات المجانية كافية أم أحتاج اشتراكًا مدفوعًا؟</summary>
+            <p>الخطط المجانية تكفي للتجربة والمهام الخفيفة. الاشتراك يصبح مفيدًا عندما تحتاج حدودًا أعلى (ساعات تفريغ أطول، ملفات أضخم، نماذج أحدث) أو مزايا تعاون. ابدأ مجانًا، وادفع فقط للأداة التي صارت جزءًا ثابتًا من سير عملك.</p>
+          </details>
+          <details>
+            <summary>كيف أتحقق من صورة أو فيديو منتشر قبل نشره؟</summary>
+            <p>استخدم البحث العكسي عن الصور عبر TinEye أو Google، وأدوات InVID/WeVerify لتحليل الفيديو واستخراج إطاراته وبياناته، وGoogle Fact Check Explorer للبحث في تحققات منشورة سابقًا حول نفس الادعاء. لا تعتمد على أداة واحدة: التحقق مهارة تجمع بين الأدوات والمصادر البشرية.</p>
+          </details>
+          <details>
+            <summary>هل يجوز استخدام الذكاء الاصطناعي في كتابة بحثي الأكاديمي؟</summary>
+            <p>يختلف الأمر حسب لائحة جامعتك ودليلك العلمي. الاستخدام الآمن عمومًا: العصف الذهني، إعادة الصياغة اللغوية، التلخيص، وتنظيم الأفكار — مع الإفصاح عند الاشتراط. أما توليد نتائج أو مراجع أو نصوص تُنسب إليك دون تحقق فهو إخلال بالأمانة العلمية.</p>
+          </details>
+          <details>
+            <summary>كيف تُختار الأدوات في هذا الدليل؟</summary>
+            <p>القائمة مختارة يدويًا لأدوات معروفة ومستخدمة فعليًا في البحث الأكاديمي وغرف الأخبار، وكل بطاقة ترتبط بالموقع الرسمي للأداة. التصنيف حسب المهمة الأساسية، وشارة السعر تقريبية لأن الخطط تتغير — راجع صفحة الأسعار الرسمية قبل أي اشتراك.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <b>دليل الباحثين والإعلاميين لأدوات الذكاء الاصطناعي</b><br />
+        قائمة مختارة ومشروحة بالعربي · كل الروابط تؤدي إلى المواقع الرسمية للأدوات · خطط الأسعار قد تتغير، فراجع موقع كل أداة قبل الاشتراك.
+      </div>
+    </footer>
+
+    <!-- Tool detail modal -->
+    <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <div class="modal">
+        <div class="modal-top">
+          <div class="tile" id="modalTile">A</div>
+          <div>
+            <h3 id="modalName">—</h3>
+            <div class="cat" id="modalCat">—</div>
+            <div class="meta-row">
+              <span class="price" id="modalPrice">—</span>
+              <span class="aud" id="modalAud" style="margin:0"></span>
+            </div>
+          </div>
+          <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+        </div>
+        <h4>ماذا تفعل؟</h4>
+        <p id="modalDesc">—</p>
+        <h4>أهم الاستخدامات</h4>
+        <ul id="modalUses"></ul>
+        <h4>نصيحة عملية</h4>
+        <p id="modalTip">—</p>
+        <a class="visit" id="modalVisit" href="#" target="_blank" rel="noopener">زيارة الموقع الرسمي ↗</a>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      /* ============ Data: curated tools with official links ============ */
+      var CATS = [
+        { id: "research", name: "بحث ومراجعة أدبيات", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+        { id: "writing", name: "كتابة وتحرير", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>' },
+        { id: "refs", name: "مراجع وتنظيم معرفة", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>' },
+        { id: "transcribe", name: "تفريغ صوتي ومقابلات", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>' },
+        { id: "verify", name: "تحقق من الأخبار والمصادر", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' },
+        { id: "video", name: "فيديو ومونتاج", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>' },
+        { id: "audio", name: "صوت وتعليق صوتي", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>' },
+        { id: "design", name: "تصميم وإنفوجرافيك", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>' },
+        { id: "data", name: "تحليل بيانات وجداول", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>' },
+        { id: "slides", name: "عروض تقديمية", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>' },
+        { id: "translate", name: "ترجمة ولغات", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
+        { id: "monitor", name: "رصد وتحليل اجتماعي", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>' }
+      ];
+      function catName(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return ""; }
+
+      /* price: free | freemium | paid — aud: R باحث, M إعلامي */
+      var TOOLS = [
+        /* ---- research ---- */
+        { n: "Elicit", c: "research", p: "freemium", aud: ["R"], col: "#0e7c66", f: 1,
+          d: "مساعد بحثي يستخرج المعلومات من ملايين الأوراق العلمية ويلخّصها في جداول مقارنة: العينة، المنهج، أهم النتائج.",
+          u: ["بناء جدول مراجعة أدبيات من عشرات الدراسات دفعة واحدة", "الإجابة عن سؤال بحثي بمصادر أكاديمية حقيقية", "تصفية الدراسات حسب سنة النشر والمنهج وحجم العينة"],
+          t: "صدّر الجدول إلى ملفك البحثي، لكن افتح كل دراسة أصلية قبل الاستشهاد بها في متن البحث." },
+        { n: "Consensus", c: "research", p: "freemium", aud: ["R"], col: "#2f6db3",
+          d: "محرك بحث أكاديمي يجيب عن سؤالك مباشرة من نتائج الأبحاث المنشورة، مع مؤشر لاتجاه الإجماع العلمي حول السؤال.",
+          u: ["أسئلة «هل يوجد دليل على…؟» في بداية بحثك", "قياس اتجاه الأدبيات حول فرضية معينة", "الوصول السريع لملخصات دراسات محكّمة"],
+          t: "مفيد لتكوين الانطباع الأول عن الأدبيات، ولا يغني عن قراءة الدراسات كاملة عند كتابة الإطار النظري." },
+        { n: "SciSpace", c: "research", p: "freemium", aud: ["R"], col: "#7c4dff",
+          d: "منصة لقراءة الأوراق العلمية وشرحها: ترفع ملف PDF وتسأل عن أي فقرة أو جدول أو معادلة لتحصل على شرح مبسط.",
+          u: ["فهم الدراسات الأجنبية الصعبة بسرعة", "استخراج جداول ورسوم من الأوراق", "البحث في مكتبة ضخمة من الأبحاث"],
+          t: "اسأله عن موضع المعلومة داخل الورقة (رقم الصفحة/الجدول) لتتحقق منها في الأصل قبل النقل." },
+        { n: "Scite", c: "research", p: "paid", aud: ["R"], col: "#173f5f",
+          d: "يحلّل كيف استشهدت الدراسات اللاحقة بورقة ما: هل أيّدتها أم عارضتها أم ذكرتها فقط، عبر أكثر من مليار اقتباس مصنّف.",
+          u: ["تقييم قوة دراسة قبل الاعتماد عليها", "اكتشاف جدل علمي حول نتيجة معينة", "تتبّع تطور موقف الأدبيات من فرضية"],
+          t: "دراسة كثيرة الاستشهاد المؤيّد أقوى سندًا في الإطار النظري من دراسة عارضتها أبحاث لاحقة." },
+        { n: "Semantic Scholar", c: "research", p: "free", aud: ["R"], col: "#1857a4",
+          d: "محرك بحث أكاديمي مجاني من معهد Allen، يلخّص الأوراق تلقائيًا ويربطها بشبكات الاستشهاد والمؤلفين.",
+          u: ["بحث واسع مجاني في الأدبيات", "تلخيصات سريعة (TLDR) لكل ورقة", "تنبيهات بدراسات جديدة في موضوعك"],
+          t: "أنشئ تنبيهًا بموضوع رسالتك ليصلك جديد الدراسات أولًا بأول بدل البحث اليدوي المتكرر." },
+        { n: "Research Rabbit", c: "research", p: "free", aud: ["R"], col: "#e07b39",
+          d: "يبني خرائط بصرية للدراسات المترابطة: تبدأ بورقة واحدة فيقترح شبكة كاملة من الأبحاث والباحثين في الموضوع.",
+          u: ["اكتشاف دراسات فاتتك في المراجعة", "رسم خريطة المدرسة الفكرية لموضوعك", "تتبّع أعمال باحثين محددين"],
+          t: "ممتاز في مرحلة «جمع الدراسات السابقة» قبل أن تبدأ القراءة العميقة والتصنيف." },
+        { n: "Litmaps", c: "research", p: "freemium", aud: ["R"], col: "#3d9970",
+          d: "يرسم خرائط استشهاد تفاعلية توضّح كيف ترتبط الدراسات ببعضها زمنيًا وموضوعيًا، مع تنبيهات بالجديد.",
+          u: ["تصوّر تطور موضوع البحث عبر السنوات", "إيجاد الدراسات الجسرية بين مجالين", "متابعة الاستشهادات بورقة محورية"],
+          t: "استخدم الخريطة الزمنية لترتيب عرض الدراسات السابقة في بحثك من الأقدم إلى الأحدث." },
+        { n: "Connected Papers", c: "research", p: "freemium", aud: ["R"], col: "#455a7a",
+          d: "من ورقة واحدة يولّد رسمًا بيانيًا للأعمال ذات الصلة، يميّز بين الدراسات المؤسِّسة والمشتقة منها.",
+          u: ["بداية سريعة لأي موضوع جديد", "إيجاد الأعمال التأسيسية في مجال", "اكتشاف فروع فرعية للموضوع"],
+          t: "ابدأ به عند تغيير موضوع البحث أو دخول مجال جديد لتكوين الخريطة قبل الغوص." },
+        { n: "Perplexity", c: "research", p: "freemium", aud: ["R", "M"], col: "#1f8a8a", f: 1,
+          d: "محرك إجابات يبحث في الويب لحظيًا ويقدّم إجابة موثّقة بروابط المصادر، مع وضع أكاديمي يركّز على الأبحاث المنشورة.",
+          u: ["تحقق سريع من معلومة مع مصدرها", "أسئلة واقعية حديثة لا توجد في الكتب", "بداية بحث قبل التعمق في قواعد البيانات"],
+          t: "افتح المصادر المرتبطة بالإجابة دائمًا؛ الإجابة ملخص آلي قد يبسّط أو يخطئ في التفاصيل." },
+        { n: "NotebookLM", c: "research", p: "freemium", aud: ["R", "M"], col: "#4a6fd4", f: 1,
+          d: "مساعد بحث من Google يعمل على مصادرك أنت فقط: ترفع ملفاتك وروابطك، فيلخّص ويجيب مستشهدًا بمواضع النص داخلها.",
+          u: ["تلخيص دراسات سابقة رفعتها بنفسك", "مقارنة مواقف عدة مصادر حول نقطة واحدة", "تحويل مادة بحثية إلى ملخص صوتي للمراجعة"],
+          t: "لأنه يعمل على مصادرك فقط، مخاطره أقل في اختلاق المراجع — لكن راجع الاقتباسات في أصلها قبل النقل." },
+
+        /* ---- writing ---- */
+        { n: "ChatGPT", c: "writing", p: "freemium", aud: ["R", "M"], col: "#10a37f", f: 1,
+          d: "المساعد الأشهر من OpenAI: عصف ذهني، صياغة، إعادة كتابة، تلخيص، تحليل ملفات وصور، وبناء جداول — بنماذج متقدمة في الخطط المدفوعة.",
+          u: ["هيكلة فصول البحث وعناوينه", "صياغة مسودات أولى للتقارير والأخبار", "تلخيص مستندات طويلة واستخراج نقاطها"],
+          t: "عامله كمحرر مساعد لا كاتبًا بديلًا: أعطه أسلوبك وأمثلتك، وراجع كل معلومة واقعية يذكرها." },
+        { n: "Claude", c: "writing", p: "freemium", aud: ["R", "M"], col: "#d97757", f: 1,
+          d: "مساعد Anthropic المميز في الكتابة الطويلة والتحليل الدقيق، يتعامل مع مستندات ضخمة ويكتب بأسلوب طبيعي متزن.",
+          u: ["تحرير نصوص طويلة وتحسين تماسكها", "تحليل وثائق ومحاضر مطوّلة", "صياغة أكاديمية هادئة دون مبالغة"],
+          t: "قوته في النصوص الطويلة: ارفع فصلًا كاملًا واطلب نقدًا لبنيته وتماسك حججه، لا إعادة كتابته فقط." },
+        { n: "Google Gemini", c: "writing", p: "freemium", aud: ["R", "M"], col: "#2f7fe0",
+          d: "مساعد Google الذكي المتصل بخدمات جوجل والبحث والصور والفيديو، ويتكامل مع Gmail وDrive للمشتركين.",
+          u: ["بحث مصحوب بسياق من ملفات Drive", "تلخيص فيديوهات يوتيوب تعليمية", "مسودات سريعة داخل منظومة جوجل"],
+          t: "وضع Deep Research ينتج تقارير بحثية مطوّلة بمصادر — نقطة بداية جيدة تحتاج تحققًا كاملًا." },
+        { n: "Grammarly", c: "writing", p: "freemium", aud: ["R", "M"], col: "#15c39a",
+          d: "مدقق لغوي للإنجليزية: قواعد، إملاء، أسلوب، ووضوح — يعمل داخل المتصفح وبرامج الكتابة والبريد.",
+          u: ["تدقيق ملخصات الأبحاث بالإنجليزية (Abstract)", "مراجعة المراسلات مع الدوريات الأجنبية", "تحسين وضوح الجمل الأكاديمية"],
+          t: "ضروري قبل إرسال أي نص إنجليزي لدورية أو مؤتمر؛ اقبل اقتراحاته بوعي ولا تجعلها تغيّر مصطلحاتك العلمية." },
+        { n: "QuillBot", c: "writing", p: "freemium", aud: ["R", "M"], col: "#499557",
+          d: "أداة إعادة صياغة وتلخيص وتدقيق، مع كاشف كتابة بالذكاء الاصطناعي ومولّد استشهادات.",
+          u: ["إعادة صياغة فقرات بأسلوبك الخاص", "تلخيص مقالات طويلة بسرعة", "توليد استشهادات بصيغ أكاديمية"],
+          t: "إعادة الصياغة لا تعفي من الاستشهاد: إذا أعدت صياغة فكرة غيرك فانسبها لصاحبها دائمًا." },
+        { n: "Wordtune", c: "writing", p: "freemium", aud: ["R", "M"], col: "#6c4bd8",
+          d: "يقترح بدائل لصياغة جملك بالإنجليزية بدرجات رسمية مختلفة، ويلخّص النصوص والملفات.",
+          u: ["تحسين جمل الملخص الإنجليزي", "تقصير أو توسيع فقرات حسب المساحة", "بدائل أسلوبية لعناوين ومقدمات"],
+          t: "قارن بين البدائل المقترحة واختر ما يحافظ على مصطلحك العلمي الدقيق، لا الأجمل صوتًا فقط." },
+        { n: "DeepL Write", c: "writing", p: "freemium", aud: ["R", "M"], col: "#0f2b46",
+          d: "محرر كتابة من DeepL يحسّن الأسلوب والقواعد في الإنجليزية والألمانية ولغات أخرى، ببدائل دقيقة للنبرة.",
+          u: ["صقل نصوص إنجليزية قبل النشر", "اختيار نبرة رسمية للنصوص الأكاديمية", "بدائل مفردات أدق"],
+          t: "يعمل بجانب مترجم DeepL: ترجم أولًا ثم صقّل النص الناتج هنا قبل اعتماده." },
+
+        /* ---- refs ---- */
+        { n: "Zotero", c: "refs", p: "free", aud: ["R"], col: "#c73e3a", f: 1,
+          d: "مدير مراجع مجاني ومفتوح المصدر: يجمع المصادر من المتصفح بضغطة، وينظّم مكتبتك، ويولّد الاستشهادات وقائمة المراجع بأي صيغة (APA وغيرها) داخل Word.",
+          u: ["بناء مكتبة مراجع رسالتك كاملة", "إدراج استشهادات تلقائية أثناء الكتابة", "مشاركة مكتبة مع فريق بحثي"],
+          t: "ثبّت إضافة المتصفح وإضافة Word من اليوم الأول للبحث؛ تنظيم المراجع من البداية يوفر أسابيع في النهاية." },
+        { n: "Mendeley", c: "refs", p: "free", aud: ["R"], col: "#9d1620",
+          d: "مدير مراجع من Elsevier مع قارئ PDF وتعليقات، ومزامنة سحابية وشبكة باحثين.",
+          u: ["تنظيم ملفات PDF البحثية والتعليق عليها", "توليد قوائم مراجع تلقائيًا", "متابعة باحثين في مجالك"],
+          t: "إذا كانت جامعتك توفر حسابًا مؤسسيًا فاستفد من مساحة التخزين الإضافية للمكتبات الكبيرة." },
+        { n: "Notion", c: "refs", p: "freemium", aud: ["R", "M"], col: "#37352f",
+          d: "مساحة عمل لتنظيم الملاحظات والمشاريع وقواعد البيانات، مع مساعد ذكاء اصطناعي للتلخيص والبحث داخل ملاحظاتك.",
+          u: ["قاعدة بيانات للدراسات السابقة وتصنيفها", "إدارة خطة إنتاج المحتوى الصحفي", "ملاحظات مقابلات وقراءات منظمة"],
+          t: "ابنِ جدولًا للدراسات السابقة بأعمدة: المؤلف، السنة، المنهج، العينة، أهم نتيجة — وسيصبح فصل المراجعة أسهل بكثير." },
+        { n: "Obsidian", c: "refs", p: "free", aud: ["R"], col: "#6d4fc2",
+          d: "تطبيق ملاحظات يعمل محليًا ويربط أفكارك بروابط وخريطة معرفية، مفضل لدى الباحثين لبناء ملاحظات دائمة مترابطة.",
+          u: ["ربط مفاهيم الإطار النظري ببعضها", "ملاحظات قراءة مرتبطة بمصادرها", "خريطة بصرية لشبكة أفكار بحثك"],
+          t: "ملفاته نصية محلية على جهازك، فهو خيار جيد للملاحظات الحساسة التي لا تريد رفعها لسحابة." },
+
+        /* ---- transcribe ---- */
+        { n: "Otter.ai", c: "transcribe", p: "freemium", aud: ["M", "R"], col: "#2b50c8",
+          d: "تفريغ تلقائي للاجتماعات والمقابلات بالإنجليزية أساسًا، مع تمييز المتحدثين وملخصات وبحث داخل النص.",
+          u: ["تفريغ مقابلات ومؤتمرات صحفية بالإنجليزية", "ملخصات اجتماعات تحريرية", "بحث بالكلمة داخل تسجيلات طويلة"],
+          t: "دعم العربية محدود؛ اختبره على عينة من تسجيلك قبل الاعتماد عليه في مادة للنشر." },
+        { n: "Notta", c: "transcribe", p: "freemium", aud: ["M", "R"], col: "#315efb",
+          d: "تفريغ صوت وفيديو إلى نص بلغات متعددة منها العربية، مع ترجمة وملخصات وتصدير بصيغ متعددة.",
+          u: ["تفريغ مقابلات عربية بسرعة", "تحويل محاضرات وندوات إلى نص قابل للبحث", "ترجمة النصوص المفرّغة"],
+          t: "راجع الأسماء والمصطلحات يدويًا بعد التفريغ؛ فهي أكثر مواضع الخطأ في التفريغ الآلي." },
+        { n: "Descript", c: "transcribe", p: "paid", aud: ["M"], col: "#333333",
+          d: "محرر صوت وفيديو يعمل بالنص: يفرّغ التسجيل، فتحذف الكلمات من النص فيُحذف مقطعها من الفيديو، مع إزالة الحشو والضوضاء.",
+          u: ["مونتاج بودكاست ومقابلات بسرعة", "تنقية صوت التسجيلات الميدانية", "إنتاج مقاطع قصيرة من لقاءات طويلة"],
+          t: "ميزة تحرير الفيديو من النص تختصر ساعات المونتاج في تقارير الفيديو والمقابلات المصورة." },
+        { n: "Trint", c: "transcribe", p: "paid", aud: ["M"], col: "#e4572e",
+          d: "منصة تفريغ تستخدمها غرف أخبار عالمية، تدعم لغات كثيرة وتتيح التعاون والتحقق الجماعي من النصوص المفرّغة.",
+          u: ["تفريغ جماعي داخل غرفة الأخبار", "بناء قصص من مقتطفات المقابلات", "أرشفة نصية للمحتوى الصوتي"],
+          t: "مناسب للمؤسسات أكثر من الأفراد بسبب سعره؛ قيّم حجم إنتاجك قبل الاشتراك." },
+        { n: "Fireflies.ai", c: "transcribe", p: "freemium", aud: ["M", "R"], col: "#5a4bd1",
+          d: "مسجل اجتماعات يفرّغ ويلخّص مكالمات Zoom وMeet وTeams ويستخرج المهام والقرارات تلقائيًا.",
+          u: ["توثيق اجتماعات فرق البحث والتحرير", "ملخصات فورية بعد كل اجتماع", "أرشيف قابل للبحث لكل الاجتماعات"],
+          t: "أخبر المشاركين دائمًا أن الاجتماع يُسجَّل ويُفرَّغ آليًا — التزام مهني وقانوني." },
+
+        /* ---- verify ---- */
+        { n: "InVID / WeVerify", c: "verify", p: "free", aud: ["M"], col: "#205375", f: 1,
+          d: "إضافة متصفح طُوّرت بمشاركة وكالات أنباء أوروبية لتحليل الفيديوهات والصور: استخراج الإطارات، البحث العكسي، قراءة البيانات الوصفية.",
+          u: ["التحقق من فيديوهات الأحداث الجارية", "استخراج إطارات للبحث العكسي عنها", "فحص سياق صورة منتشرة"],
+          t: "أداة أساسية في أي غرفة أخبار تتعامل مع محتوى الجمهور؛ ثبّتها وجرّبها على مواد قديمة للتدريب." },
+        { n: "Google Fact Check Explorer", c: "verify", p: "free", aud: ["M", "R"], col: "#f2a007",
+          d: "محرك بحث من Google داخل آلاف التحققات المنشورة من منظمات تدقيق الحقائق حول العالم حول ادعاء معين.",
+          u: ["معرفة هل دُقّق ادعاء منتشر من قبل", "الوصول لمنظمات تحقق متخصصة", "تدقيق تصريحات وادعاءات رقمية"],
+          t: "ابحث بصيغ مختلفة للادعاء (أسماء، أرقام، اقتباسات) فنتائج التحققات تختلف باختلاف الصياغة." },
+        { n: "TinEye", c: "verify", p: "freemium", aud: ["M"], col: "#1c7fa8",
+          d: "محرك بحث عكسي عن الصور يكشف أقدم ظهور للصورة ونسخها المعدّلة، لفضح الصور القديمة المعاد تدويرها بسياق جديد.",
+          u: ["كشف صور قديمة تُنشر كأنها حديثة", "تتبّع مصدر صورة مجهولة", "اكتشاف تعديلات على صورة أصلية"],
+          t: "اجمعه مع بحث Google العكسي؛ اختلاف نتائج المحركين يعطي صورة أكمل عن تاريخ الصورة." },
+        { n: "FotoForensics", c: "verify", p: "free", aud: ["M"], col: "#5b6b7a",
+          d: "يحلّل الصور بتقنية تحليل مستوى الخطأ (ELA) لكشف مناطق محتملة التلاعب أو التركيب داخل الصورة.",
+          u: ["فحص أولي لصورة مشكوك فيها", "رصد اختلافات الضغط التي توحي بالتعديل", "تعليم أساسيات الأدلة الجنائية الرقمية"],
+          t: "نتائجه مؤشرات لا أحكامًا قاطعة: لا تنشر اتهامًا بالتزوير اعتمادًا عليه وحده دون تحليل خبير." },
+
+        /* ---- video ---- */
+        { n: "Runway", c: "video", p: "freemium", aud: ["M"], col: "#111111",
+          d: "استوديو فيديو بالذكاء الاصطناعي: توليد مشاهد من نص أو صورة، وإزالة خلفيات، وأدوات مونتاج ومؤثرات احترافية.",
+          u: ["مشاهد توضيحية لتقارير مرئية", "إعادة بناء مشاهد يصعب تصويرها", "مؤثرات سريعة لمحتوى المنصات"],
+          t: "أي مشهد مولّد في مادة إخبارية يجب وسمه بوضوح بأنه تصوير توضيحي بالذكاء الاصطناعي." },
+        { n: "CapCut", c: "video", p: "freemium", aud: ["M"], col: "#22262b", f: 1,
+          d: "محرر فيديو سهل للهاتف والكمبيوتر من ByteDance، بمزايا ذكاء اصطناعي: ترجمة تلقائية، إزالة خلفية، نص إلى كلام، وقوالب جاهزة.",
+          u: ["ريلز وتقارير قصيرة للمنصات", "ترجمة عربية تلقائية للفيديو", "مونتاج سريع من الميدان"],
+          t: "راجع الترجمة التلقائية العربية كلمة كلمة قبل النشر؛ الأخطاء في أسماء الأشخاص والأماكن شائعة." },
+        { n: "HeyGen", c: "video", p: "paid", aud: ["M"], col: "#6c4bd8",
+          d: "يولّد فيديوهات بمقدمين افتراضيين (أفاتار) يتحدثون نصك بلغات ولهجات متعددة، مع ترجمة فيديو ومدبلجة شفاه متزامنة.",
+          u: ["نشرات ومحتوى تعريفي متعدد اللغات", "ترجمة تقارير مصورة لجمهور أجنبي", "محتوى تدريبي وتعليمي سريع الإنتاج"],
+          t: "لا تستخدمه لتقديم أخبار كأن المقدم شخص حقيقي دون إفصاح واضح للمشاهد." },
+        { n: "Synthesia", c: "video", p: "paid", aud: ["M"], col: "#4353ff",
+          d: "منصة فيديوهات أفاتار مؤسسية: نص يتحول إلى فيديو بمقدم افتراضي وقوالب احترافية، شائعة في التدريب والاتصال المؤسسي.",
+          u: ["فيديوهات تدريب وشرح إجراءات", "محتوى مؤسسي متعدد اللغات", "تحديثات دورية بقوالب ثابتة"],
+          t: "قارنها مع HeyGen على نفس النص قبل الاشتراك السنوي؛ الفروق في جودة الأفاتار والدعم العربي حاسمة." },
+        { n: "Opus Clip", c: "video", p: "freemium", aud: ["M"], col: "#7a5af8",
+          d: "يحوّل الفيديوهات الطويلة إلى مقاطع قصيرة جاهزة للمنصات، مختارًا اللحظات الأقوى تلقائيًا مع ترجمة وعناوين.",
+          u: ["قصّ أبرز لحظات الحوارات والبودكاست", "إعادة تدوير أرشيف الفيديو الطويل", "جدولة محتوى قصير يومي"],
+          t: "راجع اختياراته قبل النشر؛ «الأقوى» خوارزميًا قد يقتطع كلامًا من سياقه بما يغيّر المعنى." },
+        { n: "Pictory", c: "video", p: "paid", aud: ["M"], col: "#00b2a9",
+          d: "يحوّل المقالات والنصوص إلى فيديوهات بمشاهد جاهزة وتعليق صوتي وترجمة تلقائية، دون خبرة مونتاج.",
+          u: ["تحويل مقال صحفي إلى فيديو قصير", "فيديوهات ملخصة لمواد الموقع", "محتوى يوتيوب من نصوص جاهزة"],
+          t: "اختر المشاهد بنفسك للمقاطع الحساسة؛ مكتبات المشاهد الجاهزة قد لا تطابق سياق مادتك." },
+
+        /* ---- audio ---- */
+        { n: "ElevenLabs", c: "audio", p: "freemium", aud: ["M"], col: "#111111", f: 1,
+          d: "الأشهر عالميًا في تحويل النص إلى كلام واقعي واستنساخ الأصوات ودبلجة الفيديوهات، مع مكتبة أصوات متعددة اللغات.",
+          u: ["تعليق صوتي لتقارير وفيديوهات", "نسخ صوتية من المقالات للمستمعين", "دبلجة محتوى لعدة لغات"],
+          t: "جرّب الأصوات العربية على نصك الفعلي قبل الاشتراك، ولا تستنسخ صوت أي شخص دون إذنه الصريح." },
+        { n: "PlayHT", c: "audio", p: "freemium", aud: ["M"], col: "#4f46e5",
+          d: "منصة أصوات ذكاء اصطناعي بمئات الأصوات واللغات، مع واجهة برمجة للمشاريع الكبيرة واستنساخ صوتي.",
+          u: ["بودكاست ومحتوى صوتي دوري", "تعليق صوتي للإعلانات والموشن", "مشاريع صوتية عبر API"],
+          t: "قارن جودته العربية مع ElevenLabs وMurf على نفس الفقرة واختر الأقرب لأذن جمهورك." },
+        { n: "Murf AI", c: "audio", p: "freemium", aud: ["M"], col: "#ff5c39",
+          d: "استوديو تعليق صوتي متكامل: أصوات واقعية، ضبط سرعة ونبرة، ومزامنة الصوت مع الفيديو والعروض داخل المنصة.",
+          u: ["تعليق على عروض تقديمية وفيديوهات شرح", "محتوى تدريبي مؤسسي", "تعديل نبرة الصوت مشهدًا بمشهد"],
+          t: "ميزة الاستوديو المدمج توفر عليك التنقل بين برامج الصوت والمونتاج في المشاريع التعليمية." },
+        { n: "Adobe Podcast", c: "audio", p: "freemium", aud: ["M", "R"], col: "#c22e2e",
+          d: "أداة Adobe لتحسين الصوت: ميزة Enhance Speech تحوّل تسجيلات ضعيفة إلى صوت قريب من الاستوديو، مع تسجيل وتحرير من المتصفح.",
+          u: ["إنقاذ مقابلات سُجلت في بيئة صاخبة", "تحسين بودكاست مسجل بهاتف", "تنقية صوت الضيوف عن بُعد"],
+          t: "احتفظ دائمًا بالتسجيل الأصلي؛ التحسين الشديد قد يغيّر طبيعة الصوت ويُفقد المادة قيمتها التوثيقية." },
+
+        /* ---- design ---- */
+        { n: "Canva", c: "design", p: "freemium", aud: ["M", "R"], col: "#00c4cc", f: 1,
+          d: "منصة التصميم الأسهل للجميع: قوالب جاهزة وأدوات ذكاء اصطناعي للصور والنصوص والفيديو والعروض في مكان واحد.",
+          u: ["منشورات منصات التواصل بسرعة", "إنفوجرافيك لنتائج بحث أو تقرير", "أغلفة أبحاث وعروض تقديمية"],
+          t: "ابنِ قالبًا ثابتًا بهوية مؤسستك أو قناتك مرة واحدة، وستنتج كل منشور لاحق في دقائق." },
+        { n: "Adobe Firefly", c: "design", p: "freemium", aud: ["M"], col: "#eb1000",
+          d: "نموذج Adobe لتوليد الصور وتحريرها داخل Photoshop وIllustrator، مدرّب على محتوى مرخّص لاستخدام تجاري أكثر أمانًا.",
+          u: ["صور توضيحية للمواد الصحفية", "توسيع خلفيات الصور وتعديلها", "توليد عناصر تصميم داخل ملفات Adobe"],
+          t: "وسم الصور المولّدة في المواد الصحفية واجب مهني، وميزة «بيانات الاعتماد» توثق مصدر الصورة." },
+        { n: "Midjourney", c: "design", p: "paid", aud: ["M"], col: "#2b3440",
+          d: "مولّد الصور الفنية الأشهر: صور مذهلة الجودة من وصف نصي، الخيار الأول للمصممين والفنانين حول العالم.",
+          u: ["أغلفة ورسوم افتتاحية للمقالات", "هوية بصرية لحملات وسلاسل", "صور مفاهيمية لموضوعات مجردة"],
+          t: "لا تستخدمه لصور توحي بأنها توثيق واقعي لحدث؛ استعماله الصحفي الآمن في الرسوم التوضيحية الموسومة." },
+        { n: "Ideogram", c: "design", p: "freemium", aud: ["M"], col: "#111827",
+          d: "مولّد صور يتميز بكتابة النصوص داخل الصورة بدقة عالية، مفيد للملصقات والعناوين المصممة.",
+          u: ["ملصقات وبوسترات بعناوين واضحة", "شعارات وأفكار هوية أولية", "صور بعناوين للمنصات الاجتماعية"],
+          t: "النصوص العربية داخل الصور ما زالت تحديًا لكل المولدات؛ راجع الحروف حرفًا حرفًا قبل النشر." },
+        { n: "Napkin AI", c: "design", p: "freemium", aud: ["R", "M"], col: "#111111",
+          d: "يحوّل النصوص إلى رسوم وإنفوجرافيك توضيحية تلقائيًا: ترفع فقرة فيقترح أشكالًا بصرية تلخصها قابلة للتعديل.",
+          u: ["رسوم توضيحية لفصول البحث", "إنفوجرافيك من نتائج دراسة", "شرائح عروض أكثر بصرية"],
+          t: "مثالي لتحويل «أبعاد الظاهرة» و«مراحل الدراسة» من فقرات مملة إلى شكل واحد واضح في العرض والمناقشة." },
+
+        /* ---- data ---- */
+        { n: "Julius AI", c: "data", p: "freemium", aud: ["R", "M"], col: "#111827",
+          d: "محلل بيانات بالمحادثة: ارفع ملف Excel أو CSV واسأل بلغتك لتحصل على جداول ورسوم وتحليلات إحصائية أولية.",
+          u: ["استكشاف سريع لبيانات استبيان", "رسوم بيانية لتقرير أو عرض", "تنظيف جداول واكتشاف أخطائها"],
+          t: "تحقق من أي تحليل إحصائي تنشره ببرنامج متخصص مثل SPSS؛ هذه الأداة للاستكشاف والعرض لا للتحليل النهائي المنشور." },
+        { n: "Formula Bot", c: "data", p: "freemium", aud: ["R", "M"], col: "#00a389",
+          d: "يحوّل وصفك النصي إلى معادلات Excel وGoogle Sheets جاهزة، ويشرح المعادلات المعقدة ويصحح أخطاءها.",
+          u: ["كتابة معادلات دون حفظ الصيغ", "فهم معادلة موروثة في ملف قديم", "تحويل مهام متكررة إلى صيغ"],
+          t: "اختبر المعادلة على عينة صغيرة معروفة النتيجة قبل تطبيقها على ملف البحث كاملًا." },
+        { n: "Rows", c: "data", p: "freemium", aud: ["R", "M"], col: "#111111",
+          d: "جداول بيانات حديثة تتصل بمصادر خارجية وأدوات ذكاء اصطناعي داخل الخلايا، لبناء لوحات متابعة حية.",
+          u: ["لوحات متابعة مؤشرات إعلامية", "جداول تجمع بيانات من نماذج ومصادر", "تقارير دورية تتحدث تلقائيًا"],
+          t: "مناسب لجداول المتابعة الحية أكثر من التحليل الأكاديمي؛ أبقِ ملفات الدراسة الأصلية في Excel أو SPSS." },
+
+        /* ---- slides ---- */
+        { n: "Gamma", c: "slides", p: "freemium", aud: ["R", "M"], col: "#7b61ff", f: 1,
+          d: "يولّد عروضًا تقديمية ومستندات كاملة من فكرة أو نص واحد، بتصميم جاهز وصور مقترحة، قابل للتصدير والتحرير.",
+          u: ["مسودة أولى لعرض مناقشة بحث", "عروض تقارير ومقترحات سريعة", "صفحات تعريفية بمشروع إعلامي"],
+          t: "اعتبره هيكلًا أوليًا: أعد صياغة النصوص بأسلوبك واستبدل الصور المقترحة بموادك وبياناتك الحقيقية." },
+        { n: "Beautiful.ai", c: "slides", p: "paid", aud: ["R", "M"], col: "#26282b",
+          d: "مصمم شرائح ذكي يضبط التخطيط والتناسق تلقائيًا أثناء الكتابة، بقوالب مؤسسية رصينة.",
+          u: ["عروض رسمية متناسقة دون مصمم", "تقارير دورية بهوية ثابتة", "عروض نتائج أبحاث واستطلاعات"],
+          t: "إذا كان عرضك لمناقشة أكاديمية، اختر القوالب الأبسط وقلّل المؤثرات؛ المحتوى العلمي أولًا." },
+        { n: "SlidesAI", c: "slides", p: "freemium", aud: ["R", "M"], col: "#3f7de0",
+          d: "إضافة لـ Google Slides وPowerPoint تحوّل نصك إلى شرائح منظمة بعناوين ونقاط وتصميمات مقترحة.",
+          u: ["تحويل ملخص بحث إلى شرائح", "عروض محاضرات من مذكرات نصية", "بداية سريعة ثم تخصيص يدوي"],
+          t: "يعمل داخل أدواتك الحالية، فهو أخف من تعلّم منصة جديدة إذا كان وقت المناقشة قريبًا." },
+
+        /* ---- translate ---- */
+        { n: "DeepL", c: "translate", p: "freemium", aud: ["R", "M"], col: "#0f2b46", f: 1,
+          d: "المترجم المعروف بدقته وطبيعية صياغته، يدعم ترجمة النصوص والملفات كاملة مع الحفاظ على التنسيق.",
+          u: ["ترجمة ملخصات ودراسات أجنبية", "ترجمة ملفات كاملة بتنسيقها", "مسودات ترجمة أولى دقيقة"],
+          t: "راجع المصطلحات العلمية بعد الترجمة؛ أنشئ مسردك الخاص للمصطلحات المتكررة في تخصصك والتزم به." },
+
+        /* ---- monitor ---- */
+        { n: "Brand24", c: "monitor", p: "paid", aud: ["M", "R"], col: "#2ecc71",
+          d: "أداة رصد لما يُقال عن موضوع أو مؤسسة عبر المنصات والأخبار، مع تحليل للمشاعر وحجم التفاعل.",
+          u: ["رصد صدى حملة أو قضية إعلامية", "بيانات لدراسات تحليل الخطاب والسمعة", "تنبيهات فورية عند ذكر موضوعك"],
+          t: "في البحث الأكاديمي، وثّق فترة الرصد وكلماته المفتاحية بدقة في منهجيتك حتى تكون نتائجك قابلة للتكرار." },
+        { n: "Talkwalker", c: "monitor", p: "paid", aud: ["M"], col: "#0057a8",
+          d: "منصة استماع اجتماعي مؤسسية ترصد المحادثات والصور والفيديوهات عبر المنصات، مع تحليلات ذكاء اصطناعي للاتجاهات.",
+          u: ["تحليل اتجاهات الرأي العام الرقمي", "رصد أزمات السمعة مبكرًا", "دراسات مقارنة بين منصات وحملات"],
+          t: "أداة مؤسسية بسعر مؤسسي؛ للباحث الفرد قد تكفي بدائل أخف أو بيانات المنصات الرسمية." }
+      ];
+
+      var PRICE_LABEL = { free: "مجاني", freemium: "مجاني جزئيًا", paid: "مدفوع" };
+      var AUD_LABEL = { R: "للباحثين", M: "للإعلاميين" };
+
+      /* ============ Rendering ============ */
+      function tileHTML(t, size) {
+        return '<div class="tile" style="background:' + t.col + '" aria-hidden="true">' + t.n.charAt(0) + "</div>";
+      }
+      function cardHTML(t) {
+        var aud = t.aud.map(function (a) { return "<span>" + AUD_LABEL[a] + "</span>"; }).join("");
+        return '<article class="card" data-name="' + t.n + '" tabindex="0" role="button" aria-label="تفاصيل ' + t.n + '">' +
+          (t.f ? '<span class="feat-tag">★ مميزة</span>' : "") +
+          tileHTML(t) +
+          "<h3>" + t.n + "</h3>" +
+          '<div class="cat">' + catName(t.c) + "</div>" +
+          '<div class="aud">' + aud + "</div>" +
+          '<p class="desc">' + t.d + "</p>" +
+          '<div class="card-foot">' +
+          '<a class="visit" href="' + t.url + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">زيارة الموقع ↗</a>' +
+          '<span class="price ' + t.p + '">' + PRICE_LABEL[t.p] + "</span>" +
+          "</div></article>";
+      }
+
+      /* Official URLs keyed by tool name */
+      var URLS = {
+        "Elicit": "https://elicit.com", "Consensus": "https://consensus.app", "SciSpace": "https://scispace.com",
+        "Scite": "https://scite.ai", "Semantic Scholar": "https://www.semanticscholar.org", "Research Rabbit": "https://www.researchrabbit.ai",
+        "Litmaps": "https://www.litmaps.com", "Connected Papers": "https://www.connectedpapers.com", "Perplexity": "https://www.perplexity.ai",
+        "NotebookLM": "https://notebooklm.google.com", "ChatGPT": "https://chatgpt.com", "Claude": "https://claude.ai",
+        "Google Gemini": "https://gemini.google.com", "Grammarly": "https://www.grammarly.com", "QuillBot": "https://quillbot.com",
+        "Wordtune": "https://www.wordtune.com", "DeepL Write": "https://www.deepl.com/write", "Zotero": "https://www.zotero.org",
+        "Mendeley": "https://www.mendeley.com", "Notion": "https://www.notion.com", "Obsidian": "https://obsidian.md",
+        "Otter.ai": "https://otter.ai", "Notta": "https://www.notta.ai", "Descript": "https://www.descript.com",
+        "Trint": "https://trint.com", "Fireflies.ai": "https://fireflies.ai", "InVID / WeVerify": "https://www.invid-project.eu/tools-and-services/invid-verification-plugin/",
+        "Google Fact Check Explorer": "https://toolbox.google.com/factcheck/explorer", "TinEye": "https://tineye.com", "FotoForensics": "https://fotoforensics.com",
+        "Runway": "https://runwayml.com", "CapCut": "https://www.capcut.com", "HeyGen": "https://www.heygen.com",
+        "Synthesia": "https://www.synthesia.io", "Opus Clip": "https://www.opus.pro", "Pictory": "https://pictory.ai",
+        "ElevenLabs": "https://elevenlabs.io", "PlayHT": "https://play.ht", "Murf AI": "https://murf.ai",
+        "Adobe Podcast": "https://podcast.adobe.com", "Canva": "https://www.canva.com", "Adobe Firefly": "https://firefly.adobe.com",
+        "Midjourney": "https://www.midjourney.com", "Ideogram": "https://ideogram.ai", "Napkin AI": "https://www.napkin.ai",
+        "Julius AI": "https://julius.ai", "Formula Bot": "https://formulabot.com", "Rows": "https://rows.com",
+        "Gamma": "https://gamma.app", "Beautiful.ai": "https://www.beautiful.ai", "SlidesAI": "https://www.slidesai.io",
+        "DeepL": "https://www.deepl.com", "Brand24": "https://brand24.com", "Talkwalker": "https://www.talkwalker.com"
+      };
+      TOOLS.forEach(function (t) { t.url = URLS[t.n] || "#"; });
+
+      var featuredGrid = document.getElementById("featuredGrid");
+      featuredGrid.innerHTML = TOOLS.filter(function (t) { return t.f; }).map(cardHTML).join("");
+
+      /* Category overview cards: top 8 per category */
+      var catGrid = document.getElementById("catGrid");
+      catGrid.innerHTML = CATS.map(function (cat) {
+        var tools = TOOLS.filter(function (t) { return t.c === cat.id; });
+        var items = tools.slice(0, 8).map(function (t, i) {
+          return "<li><span class='n'>" + (i + 1) + ".</span>" +
+            "<span class='mini-tile' style='background:" + t.col + "'>" + t.n.charAt(0) + "</span>" +
+            "<a href='" + t.url + "' target='_blank' rel='noopener'>" + t.n + "</a>" +
+            "<span class='go'>↗</span></li>";
+        }).join("");
+        return "<div class='cat-card'><header><span class='cat-ico'>" + cat.icon + "</span><span><h3>" + cat.name + "</h3><small>" + tools.length + (tools.length === 1 ? " أداة" : " أدوات") + "</small></span></header>" +
+          "<ul class='cat-list'>" + items + "</ul>" +
+          "<footer><button data-cat='" + cat.id + "'>عرض كل أدوات التصنيف ←</button></footer></div>";
+      }).join("");
+
+      /* Tasks */
+      var TASKS = [
+        { h: "أكتب فصل الدراسات السابقة", p: "اجمع الأدبيات ورتّبها وقارن بينها في جداول جاهزة للكتابة.", n: "Elicit" },
+        { h: "عندي مقابلات مسجلة طويلة", p: "فرّغها إلى نص قابل للبحث والاقتباس في دقائق بدل ساعات.", n: "Notta" },
+        { h: "أتحقق من فيديو منتشر", p: "حلّل الفيديو واستخرج إطاراته وابحث عن أصله قبل أي نشر.", n: "InVID / WeVerify" },
+        { h: "أجهّز عرض مناقشة بحثي", p: "ابنِ هيكل العرض الأول من ملخصك ثم خصّصه بأسلوبك وبياناتك.", n: "Gamma" },
+        { h: "أحوّل مادتي إلى فيديو قصير", p: "قصّ اللحظات الأقوى من فيديوهاتك الطويلة مع ترجمة تلقائية.", n: "Opus Clip" },
+        { h: "أنظّم مراجعي بصيغة APA", p: "اجمع مصادرك بضغطة وولّد الاستشهادات وقائمة المراجع تلقائيًا.", n: "Zotero" },
+        { h: "أرسم إنفوجرافيك لنتائجي", p: "حوّل فقرات النتائج والأبعاد إلى أشكال بصرية واضحة.", n: "Napkin AI" },
+        { h: "أستكشف بيانات استبياني", p: "اسأل بياناتك بالمحادثة واحصل على رسوم وجداول أولية.", n: "Julius AI" }
+      ];
+      document.getElementById("taskGrid").innerHTML = TASKS.map(function (task) {
+        var tool = TOOLS.filter(function (t) { return t.n === task.n; })[0];
+        return "<div class='task'><h3>" + task.h + "</h3><p>" + task.p + "</p><a href='" + tool.url + "' target='_blank' rel='noopener'>" + tool.n + " ↗</a></div>";
+      }).join("");
+
+      /* ============ Filtering ============ */
+      var state = { q: "", cat: "all", price: "all" };
+      var allGrid = document.getElementById("allGrid");
+      var emptyState = document.getElementById("emptyState");
+      var resultCount = document.getElementById("resultCount");
+      var allTitle = document.getElementById("allTitle");
+
+      var catSelect = document.getElementById("catSelect");
+      catSelect.innerHTML = '<option value="all">كل التصنيفات</option>' + CATS.map(function (c) {
+        return '<option value="' + c.id + '">' + c.name + "</option>";
+      }).join("");
+
+      document.getElementById("statsLine").innerHTML =
+        "<b>" + TOOLS.length + "</b> أداة مختارة · <b>" + CATS.length + "</b> تصنيفًا · روابط رسمية مباشرة لكل أداة";
+
+      function matches(t) {
+        if (state.cat !== "all" && t.c !== state.cat) return false;
+        if (state.price !== "all" && t.p !== state.price) return false;
+        if (state.q) {
+          var hay = (t.n + " " + t.d + " " + catName(t.c) + " " + t.u.join(" ")).toLowerCase();
+          if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+        }
+        return true;
+      }
+      function render() {
+        var list = TOOLS.filter(matches);
+        allGrid.innerHTML = list.map(cardHTML).join("");
+        emptyState.classList.toggle("hidden", list.length > 0);
+        resultCount.textContent = "تظهر " + list.length + " من " + TOOLS.length + " أداة";
+        allTitle.textContent = state.cat === "all" ? "القائمة الكاملة" : catName(state.cat);
+        bindCards(allGrid);
+      }
+      document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+      catSelect.addEventListener("change", function (e) { state.cat = e.target.value; render(); });
+      Array.prototype.forEach.call(document.querySelectorAll(".price-btn"), function (btn) {
+        btn.addEventListener("click", function () {
+          Array.prototype.forEach.call(document.querySelectorAll(".price-btn"), function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.price = btn.getAttribute("data-price");
+          render();
+        });
+      });
+      catGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-cat]");
+        if (!btn) return;
+        state.cat = btn.getAttribute("data-cat");
+        catSelect.value = state.cat;
+        render();
+        document.getElementById("all").scrollIntoView({ behavior: "smooth" });
+      });
+
+      /* ============ Modal ============ */
+      var modalBack = document.getElementById("modalBack");
+      function openModal(name) {
+        var t = TOOLS.filter(function (x) { return x.n === name; })[0];
+        if (!t) return;
+        var tile = document.getElementById("modalTile");
+        tile.textContent = t.n.charAt(0);
+        tile.style.background = t.col;
+        document.getElementById("modalName").textContent = t.n;
+        document.getElementById("modalCat").textContent = catName(t.c);
+        var mp = document.getElementById("modalPrice");
+        mp.textContent = PRICE_LABEL[t.p];
+        mp.className = "price " + t.p;
+        document.getElementById("modalAud").innerHTML = t.aud.map(function (a) { return "<span>" + AUD_LABEL[a] + "</span>"; }).join("");
+        document.getElementById("modalDesc").textContent = t.d;
+        document.getElementById("modalUses").innerHTML = t.u.map(function (u) { return "<li>" + u + "</li>"; }).join("");
+        document.getElementById("modalTip").textContent = t.t;
+        document.getElementById("modalVisit").href = t.url;
+        modalBack.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() { modalBack.classList.remove("open"); document.body.style.overflow = ""; }
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      modalBack.addEventListener("click", function (e) { if (e.target === modalBack) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+      function bindCards(scope) {
+        Array.prototype.forEach.call(scope.querySelectorAll(".card"), function (card) {
+          card.addEventListener("click", function () { openModal(card.getAttribute("data-name")); });
+          card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(card.getAttribute("data-name")); } });
+        });
+      }
+      bindCards(featuredGrid);
+      render();
+    </script>
+  </body>
+</html>
